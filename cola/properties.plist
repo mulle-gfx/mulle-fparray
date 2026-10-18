@@ -10,12 +10,11 @@
       repo="mulle-fparray";
       homepage="https://github.com/mulle-gfx/mulle-fparray";
       license="UNLICENSED";
-      version="0.0.3";
    };
    dependencies =
    (
       {
-         description="🌋 Almagamated library of mulle-core + mulle-concurrent + mulle-c";
+         description="🌋 Amalgamated library of mulle-core + mulle-concurrent + mulle-c";
          domain="github";
          name="mulle-core";
          repo="mulle-core";
