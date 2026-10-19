@@ -215,6 +215,7 @@ Macros: `mulle_floatarray_for(array, item)` and `mulle_floatarray_for_reverse(ar
 ### 3.3. `mulle-fparray.h` — Main Header
 
 Version introspection:
+- `MULLE__FPARRAY_VERSION` — packed version macro `(major << 20) | (minor << 8) | patch` (currently `0.0.3`).
 - `static inline unsigned int mulle_fparray_get_version_major(void)` — major version.
 - `static inline unsigned int mulle_fparray_get_version_minor(void)` — minor version.
 - `static inline unsigned int mulle_fparray_get_version_patch(void)` — patch version.
