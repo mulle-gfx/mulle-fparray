@@ -44,7 +44,7 @@
  *
  *  version:  major, minor, patch
  */
-#define MULLE__FPARRAY_VERSION  ((0UL << 20) | (0 << 8) | 3)
+#define MULLE__FPARRAY_VERSION  ((0UL << 20) | (0 << 8) | 4)
 
 
 static inline unsigned int   mulle_fparray_get_version_major( void)
