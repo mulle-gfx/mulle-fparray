@@ -66,7 +66,7 @@ struct mulle__floatarray
    {                                                  \
       storage,                                        \
       storage,                                        \
-      &((char *) storage)[ count],                    \
+      &((type *) storage)[ count],                    \
       storage                                         \
    })
 
@@ -253,7 +253,7 @@ static inline float
 
    assert( array);
    address = &array->_storage[ i];
-   assert( address < array->_sentinel);
+   assert( address < array->_curr);
 
    return( *address);
 }
@@ -407,7 +407,7 @@ static inline void
                            float item,
                            struct mulle_allocator *allocator)
 {
-   if( &array->_storage[ index] >= array->_sentinel)
+   if( index >= _mulle__floatarray_get_count( array))
       _mulle__floatarray_zero_to_count( array, index + 1, allocator);
 
    array->_storage[ index] = item;
@@ -613,7 +613,7 @@ static inline void
         _mulle__floatarrayenumerator_next( &rover__ ## item, &item);)
 
 #define mulle__floatarray_for_reverse( array, item)                                                              \
-   for( struct mulle_floatarrayreverseenumerator rover__ ## item = mulle__floatarray_reverseenumerate( array); \
+   for( struct mulle__floatarrayreverseenumerator rover__ ## item = mulle__floatarray_reverseenumerate( array); \
         _mulle__floatarrayreverseenumerator_next( &rover__ ## item, &item);)
 
 #endif

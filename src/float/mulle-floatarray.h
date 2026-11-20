@@ -63,7 +63,7 @@ struct mulle_floatarray
    {                                                      \
       storage,                                            \
       storage,                                            \
-      &((char *) storage)[ count],                        \
+      &storage[ count],                                   \
       storage,                                            \
       allocator                                           \
    })
@@ -283,7 +283,7 @@ static inline void
 static inline void
    mulle_floatarray_add( struct mulle_floatarray *array, float item)
 {
-   if( array && item)
+   if( array)
       _mulle_floatarray_add( array, item);
 }
 
@@ -482,7 +482,6 @@ static inline float
 
 
 
-// use get to set as well
 MULLE_C_NONNULL_FIRST
 static inline float
    _mulle_floatarray_get( struct mulle_floatarray *array, unsigned int i)

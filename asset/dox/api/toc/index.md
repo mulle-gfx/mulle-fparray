@@ -166,7 +166,7 @@ Identical memory layout to base, with an extra `allocator` field. Functions with
 
 - **Adding:**
   - `void _mulle_floatarray_add(struct mulle_floatarray *array, float item)` — append via embedded allocator.
-  - `void mulle_floatarray_add(struct mulle_floatarray *array, float item)` — NULL-guarded; **WARNING: also skips `item == 0.0f` due to `if (array && item)` check.** Use `_mulle_floatarray_add` for zero/NAN values.
+  - `void mulle_floatarray_add(struct mulle_floatarray *array, float item)` — NULL-guarded only; zero and NAN are added like any other value.
   - `void _mulle_floatarray_add_guaranteed(struct mulle_floatarray *array, float item)` — append without growth check.
 
 - **Reserving:**
@@ -266,7 +266,7 @@ when building the library, `extern` when consuming. The following are global
 - Check for NAN return values from `get_first()`, `get_last()`, `get()` on empty/uninitialized arrays.
 
 **Common Pitfalls:**
-- **Wrapper `mulle_floatarray_add(array, item)` silently drops 0.0f values** because of `if (array && item)`. Use `_mulle_floatarray_add()` when you need to store zeros or NANs.
+- Wrapper `mulle_floatarray_add(array, item)` is NULL-guarded only; zero and NAN are added like any other value.
 - Do not free pointers returned by `get_floats()` — they are borrowed.
 - Do not use `add_guaranteed()` without prior `guarantee()` — asserts will fire.
 - `_advance()` and `_reserve()` advance `_curr`; you must write to the returned pointer.

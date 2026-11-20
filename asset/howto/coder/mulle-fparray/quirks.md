@@ -2,16 +2,17 @@
 
 <!-- Keywords: pitfall, invariant, restriction, sentinel, zero-drop, guard, static-storage -->
 
-## `mulle_floatarray_add` silently drops 0.0 and NAN
+## `mulle_floatarray_add` only guards NULL
 
-From `src/float/mulle-floatarray.h:252` — the NULL-guarded overload:
+From `src/float/mulle-floatarray.h:284` — the NULL-guarded overload:
 
 ```c
-if( array && item)           // item == 0.0f → false → skip!
-   _mulle_floatarray_add( array, item);
+if( array)
+   _mulle__floatarray_add( array, item);
 ```
 
-Always use `_mulle_floatarray_add()` when zeros or NANs are valid data.
+Zero and NAN are ordinary values and are added like any other item. See
+`test/10-float/floatarray-add-zero.c`.
 
 ## `_`-prefixed functions require non-NULL
 
@@ -37,9 +38,10 @@ storage. Always call `_done` regardless.
 ## `set` at out-of-bounds index zero-fills intermediates
 
 `_mulle__floatarray_set` calls `_mulle__floatarray_zero_to_count(array, index + 1, ...)` when
-`&_storage[index] >= _sentinel`. This allocates and zero-initialises every
-element from current count up to `index`. The value is then written at
-`index`. This can be expensive and hide bugs.
+`index >= _mulle__floatarray_get_count(array)`. This allocates and
+zero-initialises every element from current count up to `index`, then writes
+the value at `index`. This can be expensive and hide bugs. The comparison uses
+the count rather than a pointer, so it is safe on a capacity 0 array.
 
 ## `_guarantee` does not advance `_curr`
 
@@ -73,7 +75,7 @@ check. Only valid to call after `_guarantee` has reserved space at `_curr`.
 
 ## `assert`-based bounds in debug builds
 
-- `_mulle__floatarray_get(array, i)` asserts `address < array->_sentinel`
+- `_mulle__floatarray_get(array, i)` asserts `&_storage[i] < array->_curr`
 - `_mulle__floatarray_add_guaranteed` asserts `_curr < _sentinel`
 
 Production builds with `NDEBUG` skip these checks — out-of-bounds access

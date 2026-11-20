@@ -184,6 +184,9 @@ void   _mulle__floatarray_init_with_floats( struct mulle__floatarray *array,
    assert( ! n || values);
 
    _mulle__floatarray_init( array, n, allocator);
-   memcpy( array->_storage, values, n * sizeof( float));
-   array->_curr = &array->_storage[ n];
+   if( n)
+   {
+      memcpy( array->_storage, values, n * sizeof( float));
+      array->_curr = &array->_storage[ n];
+   }
 }
