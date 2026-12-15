@@ -1,6 +1,8 @@
 ### 0.0.5
 
 
+
+
 * add instructions for adding mulle-fparray as a CMake subproject via FetchContent
 * show how to link against the `mulle-fparray` target
 * update install instructions with ``MULLE_SDK_PATH`` and archive download hints
